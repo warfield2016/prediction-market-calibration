@@ -1,0 +1,51 @@
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--field:#2c0b14;--field-2:#401320;--field-ink:#f7efe9;--field-muted:#d3b3b0;--metal:#e6c9a4;--metal-hi:#f8ead3;
+--bg:#f1ecea;--card:#fdfbfa;--ink:#2a1216;--muted:#75595b;--line:#e5dad7;--edge:#cbb7b4;--hover:#f7f1ef;--accent:#8a1f38;--fill:#42121f;--fill-ink:#f8ead3;
+--serif:"Bodoni Moda","Bodoni 72",Didot,"Times New Roman",serif;--sans:Geist,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#16060a;--card:#220c12;--ink:#f1e8e2;--muted:#bfa09f;--line:#3b1a22;--edge:#5c2f39;--hover:#2c1118;--accent:#ecc9a0;--fill:#e6c9a4;--fill-ink:#2c0b14}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.field{position:relative;overflow:hidden;background:var(--field);color:var(--field-ink)}
+
+.field>*{position:relative}
+.field a{color:inherit}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px}
+.mast .name{display:flex;align-items:center;gap:12px;font:500 19px/1 var(--serif);font-variation-settings:"opsz" 18;text-decoration:none;white-space:nowrap}
+.mast .name svg{width:26px;height:26px;color:var(--metal);flex:none}
+.mast nav{display:flex;gap:26px;font-size:15px;color:var(--field-muted)}
+.mast nav a{white-space:nowrap;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}.mast nav a:hover{color:var(--field-ink);border-color:var(--metal)}
+h1{font:400 clamp(38px,5.6vw,72px)/1.04 var(--serif);font-variation-settings:"opsz" 34;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h2{font:500 27px/1.2 var(--serif);font-variation-settings:"opsz" 22;margin:0;text-wrap:balance}
+h3{font:600 15px/1.4 var(--sans);margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+.lede{font-size:18px;line-height:1.55;color:var(--field-muted);margin:20px 0 0;max-width:58ch}
+.dim,small{color:var(--muted)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;background:var(--card);border:1px solid var(--edge);border-radius:2px;cursor:pointer;font-weight:500;text-decoration:none;transition:background-color .15s,border-color .15s}
+button:hover{border-color:var(--accent);background:var(--hover)}button:disabled{opacity:.5;cursor:default}
+button.main,.button.main{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}button.main:hover,.button.main:hover{filter:brightness(1.12)}
+input,select,textarea{background:var(--card);border:1px solid var(--edge);border-radius:2px;min-height:42px;padding:0 12px}
+::placeholder{color:var(--muted);opacity:.85}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.field :focus-visible{outline-color:var(--metal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:2px}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:2px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;font-size:15px}
+th,td{padding:12px 18px;text-align:right;border-bottom:1px solid var(--line)}th{font-size:13px;font-weight:500;color:var(--muted)}
+thead th{border-bottom-color:var(--edge)}tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:var(--hover)}
+.sec{padding-top:64px}.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:22px}.sec-head p{margin:8px 0 0}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px 64px;padding-top:72px;padding-bottom:88px}.notes h2{padding-top:20px;border-top:1px solid var(--metal);margin-bottom:12px}
+@media(max-width:640px){.wrap{padding:0 18px}.mast{padding-top:16px;padding-bottom:16px}.lede{font-size:17px}th,td{padding:11px 13px}.sec{padding-top:48px}.mast{gap:14px}.mast nav{gap:18px}.mast nav .wide{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.hero{padding-top:56px;padding-bottom:56px}
+.plot{position:relative;margin-top:44px}.plot svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.plot text{font:13px var(--sans);fill:var(--field-muted)}
+.key{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--field-muted);margin-top:14px}.key span{display:flex;align-items:center;gap:9px}.key i{width:22px;height:11px;background:var(--metal)}.key i.under{background:repeating-linear-gradient(0deg,var(--metal) 0 1px,transparent 1px 4px);outline:1px solid var(--metal);outline-offset:-1px}
+#tip{position:absolute;pointer-events:none;background:var(--field);color:var(--field-ink);border:1px solid var(--metal);border-radius:2px;padding:10px 14px;font-size:14px;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}#tip b{font:500 18px/1.3 var(--serif);font-feature-settings:"lnum"}
+details{margin-top:28px}summary{cursor:pointer;display:inline-block;padding:8px 0;font-weight:500;color:var(--accent)}details .scroll{margin-top:10px;max-height:480px;overflow:auto}details thead th{position:sticky;top:0;background:var(--card)}
+th:first-child,td:first-child{text-align:left}#cats tr:last-child td{font-weight:600;border-top:1px solid var(--edge)}.text{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 48px;margin:14px 0 26px}
+ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 64px}li{padding:16px 0;border-top:1px solid var(--line);max-width:62ch}
+.last{padding-bottom:88px}.last h2{margin-bottom:20px}
+@media(max-width:640px){.plot text{font-size:20px}.plot .alt{display:none}}

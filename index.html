@@ -5,42 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prediction Market Calibration</title>
 <meta name="description" content="How often Polymarket prices come true, measured on historical trades and scored with the Brier score.">
-<style>
-:root{color-scheme:light dark;--bg:#f7f7f7;--card:#fff;--ink:#191919;--dim:#5c5c5c;--line:#e7e7e7;--series:#257de0;--link:#1f6fca}
-@media(prefers-color-scheme:dark){:root{--bg:#101010;--card:#191919;--ink:#efefef;--dim:#a8a8a8;--line:#303030;--series:#338ced;--link:#5aa2f2}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1000px;margin:0 auto;padding:40px 16px 64px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:40px 0 8px}
-p,li{max-width:68ch}p{margin:0 0 12px}.dim{color:var(--dim)}a{color:var(--link)}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px}.plot{padding:12px}.scroll{overflow:auto;max-height:480px}
-svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{font-size:12px;fill:var(--dim)}:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.4;box-shadow:0 2px 10px #0002;white-space:nowrap}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:9px 14px;text-align:right;border-bottom:1px solid var(--line)}
-tr:last-child td{border-bottom:0}th{font-size:13px;color:var(--dim)}th:first-child,td:first-child{text-align:left}summary{cursor:pointer;margin:12px 0}
-@media(max-width:600px){svg text{font-size:21px}}
-</style>
+<meta name="theme-color" content="#2c0b14">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
 </head>
-<body><main>
-<h1>Prediction Market Calibration</h1>
-<p>On a prediction market, a price of 30 cents implies a 30% chance. I checked how often Polymarket prices came true, using historical trades in markets that have already been settled.</p>
-<p class="dim">Analysis run in March 2026. Trade data comes from <a href="https://github.com/Jon-Becker/prediction-market-analysis">Jon Becker's public dataset</a>. My code and full results are <a href="https://github.com/warfield2016/prediction-market-calibration">on GitHub</a>.</p>
-
-<h2>Long shots mostly win less often than their price suggests</h2>
-<p>Below zero, outcomes won less often than the price implied. Above zero, they won more often. A perfect market would stay on the zero line.</p>
-<div class="card plot"><svg id="chart" viewBox="0 0 920 360" role="img" tabindex="0" aria-label="Line chart of actual win rate minus price, for prices from 1 to 99 cents. Use the left and right arrow keys to read values."></svg><div id="tip" hidden></div></div>
-<details><summary>Show the numbers</summary><div class="card scroll"><table><thead><tr><th>Price</th><th>Actual win rate</th><th>Difference</th><th>Positions</th></tr></thead><tbody id="prices"></tbody></table></div></details>
-
-<h2>Does it help to calibrate each category separately?</h2>
-<p id="finding"></p>
-<p>The Brier score is the average squared error of a forecast. Zero is perfect, and always guessing 50% scores 0.25. Both methods learned from the earliest 80% of trades and were scored on the latest 20%.</p>
-<div class="card scroll" style="max-height:none"><table><thead><tr><th>Category</th><th>Test positions</th><th>Brier, one table for all</th><th>Brier, table per category</th><th>Change</th></tr></thead><tbody id="cats"></tbody></table></div>
-
-<h2>What to keep in mind</h2>
+<body>
+<header class="field">
+<div class="wrap mast"><a class="name" href="./"><svg viewBox="6 6 52 52" aria-hidden="true" fill="currentColor"><path d="M8 46a24 24 0 0 1 48 0h-5a19 19 0 0 0-38 0z"/><path d="M30 46 45 25l-9 23a3.500 3.500 0 1 1-6-2z"/></svg>Prediction Market Calibration</a><nav><a href="https://github.com/warfield2016/prediction-market-calibration">Code</a></nav></div>
+<div class="wrap hero">
+<h1>Long shots mostly win less often than their price suggests</h1>
+<p class="lede">On a prediction market, a price of 30 cents implies a 30% chance. I checked how often Polymarket prices came true, using historical trades in markets that have already been settled.</p>
+<div class="plot"><svg id="chart" viewBox="0 0 1120 424" role="img" tabindex="0" aria-label="Bar chart of actual win rate minus price, for prices from 1 to 99 cents. Use the left and right arrow keys to read values."></svg><div id="tip" hidden></div></div>
+<div class="key"><span><i></i>Won more often than the price implied</span><span><i class="under"></i>Won less often than the price implied</span><span>A perfect market would stay on the zero line.</span></div>
+</div>
+</header>
+<main class="wrap">
+<details><summary>Show the numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Win rate at each price"><table><thead><tr><th>Price</th><th>Actual win rate</th><th>Difference</th><th>Positions</th></tr></thead><tbody id="prices"></tbody></table></div></details>
+<section class="sec"><h2>Does it help to calibrate each category separately?</h2>
+<div class="text"><p id="finding"></p>
+<p>The Brier score is the average squared error of a forecast. Zero is perfect, and always guessing 50% scores 0.25. Both methods learned from the earliest 80% of trades and were scored on the latest 20%.</p></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Score for each category"><table><thead><tr><th>Category</th><th>Test positions</th><th>Brier, one table for all</th><th>Brier, table per category</th><th>Change</th></tr></thead><tbody id="cats"></tbody></table></div></section>
+<section class="sec last"><h2>What to keep in mind</h2>
 <ul>
 <li>Every trade is counted from both sides, buyer and seller, so the number of separate trades is half the number of positions.</li>
 <li>Trades in the same market share one outcome, so they are not independent. A few very active markets can move a point on the chart.</li>
 <li>Categories are assigned by keywords in the question, so some markets are misfiled.</li>
 <li>This is research on past data, not trading advice.</li>
-</ul>
+<li>The analysis was run in March 2026. Trade data comes from <a href="https://github.com/Jon-Becker/prediction-market-analysis">Jon Becker's public dataset</a>.</li>
+<li>My code and full results are <a href="https://github.com/warfield2016/prediction-market-calibration">on GitHub</a>.</li>
+</ul></section>
 </main>
 <script type="module">
 const $ = (id) => document.getElementById(id);
@@ -56,29 +49,36 @@ const NS = "http://www.w3.org/2000/svg";
 const add = (tag, attrs, text) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (text) el.textContent = text; $("chart").append(el); return el; };
 
 function draw(data) {
-  const L = 52, R = 904, T = 28, B = 318, max = 6;
+  const W = innerWidth < 640 ? 560 : 1120, L = 44, R = W - 8, T = 34, B = 372, max = 6; // a narrower drawing on phones keeps the text readable
+  $("chart").setAttribute("viewBox", `0 0 ${W} 424`);
   const x = (p) => L + (p / 100) * (R - L), y = (v) => T + ((max - v) / (2 * max)) * (B - T);
-  add("text", { x: 4, y: 17 }, "Win rate minus price, in percentage points");
+  add("text", { x: 0, y: 14 }, "Win rate minus price, in percentage points");
   for (let v = -max; v <= max; v += 2) {
-    add("line", { x1: L, x2: R, y1: y(v), y2: y(v), stroke: v ? "var(--line)" : "var(--dim)" });
+    add("line", { x1: L, x2: R, y1: y(v), y2: y(v), stroke: v ? "color-mix(in srgb,var(--metal) 18%,transparent)" : "var(--metal)" });
     add("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, signed(v, 0) || "0");
   }
-  for (let p = 0; p <= 100; p += 20) add("text", { x: x(p), y: B + 18, "text-anchor": p === 100 ? "end" : "middle" }, p + "¢");
-  add("text", { x: (L + R) / 2, y: B + 36, "text-anchor": "middle" }, "Price when traded");
-  add("path", { d: data.map((d, i) => `${i ? "L" : "M"}${x(d.price).toFixed(1)} ${y(d.diff).toFixed(1)}`).join(""), fill: "none", stroke: "var(--series)", "stroke-width": 2, "stroke-linejoin": "round" });
-  const line = add("line", { y1: T, y2: B, stroke: "var(--dim)", visibility: "hidden" });
-  const dot = add("circle", { r: 5, fill: "var(--series)", stroke: "var(--card)", "stroke-width": 2, visibility: "hidden" });
+  for (let p = 0; p <= 100; p += 10) add("text", { class: p % 20 ? "alt" : "", x: x(p), y: B + 18, "text-anchor": p === 100 ? "end" : "middle" }, p + "¢");
+  add("text", { x: (L + R) / 2, y: B + 42, "text-anchor": "middle" }, "Price when traded");
+  // One bar per cent: solid above the line, engraved below it, so the sign never depends on colour alone.
+  add("defs", {}).innerHTML = `<pattern id="under" width="8" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h8" stroke="var(--metal)" stroke-width="1"/></pattern>`;
+  const w = ((R - L) / 100) * 0.72;
+  for (const d of data) {
+    const top = Math.min(y(d.diff), y(0)), h = Math.max(1, Math.abs(y(d.diff) - y(0))), up = d.diff >= 0;
+    add("rect", { x: x(d.price) - w / 2, y: top, width: w, height: h, fill: up ? "var(--metal)" : "url(#under)", stroke: up ? "none" : "var(--metal)", "stroke-width": 0.8 });
+  }
+  const line = add("line", { y1: T, y2: B, stroke: "var(--field-ink)", visibility: "hidden" });
+  const dot = add("circle", { r: 5, fill: "var(--field-ink)", stroke: "var(--field)", "stroke-width": 2, visibility: "hidden" });
   const svg = $("chart"), tip = $("tip"); let at = 49;
   const show = (i) => {
     at = Math.max(0, Math.min(data.length - 1, i)); const d = data[at];
     line.setAttribute("x1", x(d.price)); line.setAttribute("x2", x(d.price)); dot.setAttribute("cx", x(d.price)); dot.setAttribute("cy", y(d.diff));
     line.setAttribute("visibility", "visible"); dot.setAttribute("visibility", "visible"); tip.hidden = false;
     tip.innerHTML = `<b>Price ${d.price}¢</b><br>Won ${d.win_rate.toFixed(1)}% (${signed(d.diff, 1)} points)<br>${d.n_trades.toLocaleString("en")} positions`;
-    const k = svg.clientWidth / 920, left = 12 + x(d.price) * k + 12;
-    tip.style.left = Math.max(4, left + tip.offsetWidth > svg.clientWidth + 12 ? left - tip.offsetWidth - 24 : left) + "px"; tip.style.top = 44 * k + 8 + "px";
+    const k = svg.clientWidth / W, left = x(d.price) * k + 14;
+    tip.style.left = Math.max(4, left + tip.offsetWidth > svg.clientWidth ? left - tip.offsetWidth - 28 : left) + "px"; tip.style.top = 44 * k + 8 + "px";
   };
   const hide = () => { tip.hidden = true; line.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); };
-  svg.onpointermove = svg.onpointerdown = (e) => { const b = svg.getBoundingClientRect(); show(Math.round((((e.clientX - b.left) / b.width) * 920 - L) / (R - L) * 100) - 1); };
+  svg.onpointermove = svg.onpointerdown = (e) => { const b = svg.getBoundingClientRect(); show(Math.round((((e.clientX - b.left) / b.width) * W - L) / (R - L) * 100) - 1); };
   svg.onpointerleave = svg.onblur = hide; svg.onfocus = () => show(at);
   svg.onkeydown = (e) => { const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (step) { e.preventDefault(); show(at + step); } };
 }
