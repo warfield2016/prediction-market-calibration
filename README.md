@@ -1,5 +1,7 @@
 # Prediction Market Calibration
 
+[![CI](https://github.com/warfield2016/prediction-market-calibration/actions/workflows/ci.yml/badge.svg)](https://github.com/warfield2016/prediction-market-calibration/actions/workflows/ci.yml)
+
 Checks how often Polymarket prices come true, and scores the result with the Brier score.
 
 **Live site: https://warfield2016.github.io/prediction-market-calibration/**
